@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather Insight</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-logo">☁️</span>
+        <div>
+          <h1>Weather Insight</h1>
+          <p class="subtitle">Check current weather instantly</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-section fade-in">
+        <form id="search-form">
+          <label for="city-input">Enter city name</label>
+          <div class="search-row">
+            <input
+              id="city-input"
+              type="text"
+              placeholder="e.g. Pune, Mumbai, London"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="search-btn">Search</button>
+          </div>
+        </form>
+        <p id="hint" class="hint">
+          Tip: Use only the city name (optionally with country code).
+        </p>
+      </section>
+
+      <section id="status-section" class="status-section">
+        <div id="loader" class="loader hidden"></div>
+        <div id="status-message" class="status-message"></div>
+      </section>
+
+      <section id="result-section" class="result-section hidden fade-in">
+        <div class="card location-card pop">
+          <div class="card-header">
+            <h2 id="city-name"></h2>
+            <span id="country-code" class="chip"></span>
+          </div>
+          <div class="card-body location-body">
+            <div class="temp-main">
+              <span id="temp-current" class="temp-value"></span>
+              <span id="temp-feels" class="temp-feels"></span>
+              <div class="temp-range">
+                <span id="temp-min"></span>
+                <span id="temp-max"></span>
+              </div>
+            </div>
+            <div class="weather-main">
+              <div class="weather-icon-desc">
+                <img id="weather-icon" alt="Weather icon" class="weather-icon" />
+                <div>
+                  <div id="weather-main" class="weather-title"></div>
+                  <div id="weather-desc" class="weather-desc"></div>
+                </div>
+              </div>
+              <div class="coords">
+                <span id="coord-lat"></span>
+                <span id="coord-lon"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card pop">
+            <h3>Atmosphere</h3>
+            <ul class="info-list">
+              <li><span>Humidity</span><span id="humidity"></span></li>
+              <li><span>Pressure</span><span id="pressure"></span></li>
+              <li><span>Visibility</span><span id="visibility"></span></li>
+              <li><span>Cloud cover</span><span id="clouds"></span></li>
+            </ul>
+          </div>
+
+          <div class="card pop">
+            <h3>Wind</h3>
+            <ul class="info-list">
+              <li><span>Speed</span><span id="wind-speed"></span></li>
+              <li><span>Direction</span><span id="wind-deg"></span></li>
+              <li><span>Gust</span><span id="wind-gust"></span></li>
+            </ul>
+          </div>
+
+          <div class="card pop">
+            <h3>Sun & Time</h3>
+            <ul class="info-list">
+              <li><span>Sunrise</span><span id="sunrise"></span></li>
+              <li><span>Sunset</span><span id="sunset"></span></li>
+              <li><span>Local time</span><span id="local-time"></span></li>
+              <li><span>Data source</span><span id="data-source"></span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Powered by OpenWeatherMap · Weather Insight Project</span>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
